@@ -58,7 +58,7 @@ namespace GymManagementSystem.Forms
                 RowCount = 2,
                 BackColor = Color.Transparent
             };
-            mainLayout.RowStyles.Add(new RowStyle(SizeType.Absolute, 290F));
+            mainLayout.RowStyles.Add(new RowStyle(SizeType.Absolute, 320F));
             mainLayout.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
 
             var topCardsLayout = new TableLayoutPanel
@@ -91,7 +91,7 @@ namespace GymManagementSystem.Forms
             var searchBar = new Panel
             {
                 Dock = DockStyle.Top,
-                Height = 42,
+                Height = 40,
                 BackColor = Color.Transparent
             };
 
@@ -159,10 +159,10 @@ namespace GymManagementSystem.Forms
             var lblTitle = new Label
             {
                 Text = "بيانات العضو (إضافة / تعديل / تعطيل)",
-                Font = UiTheme.LabelFont,
+                Font = new Font("Segoe UI", 10.5F, FontStyle.Bold),
                 ForeColor = UiTheme.PrimaryColor,
                 Dock = DockStyle.Top,
-                Height = 26,
+                Height = 28,
                 TextAlign = ContentAlignment.MiddleRight
             };
 
@@ -170,7 +170,7 @@ namespace GymManagementSystem.Forms
             {
                 Dock = DockStyle.Fill,
                 ColumnCount = 2,
-                RowCount = 3,
+                RowCount = 4,
                 BackColor = Color.Transparent,
                 Padding = new Padding(0, 4, 0, 0)
             };
@@ -179,6 +179,7 @@ namespace GymManagementSystem.Forms
             grid.RowStyles.Add(new RowStyle(SizeType.Absolute, 58F));
             grid.RowStyles.Add(new RowStyle(SizeType.Absolute, 58F));
             grid.RowStyles.Add(new RowStyle(SizeType.Absolute, 58F));
+            grid.RowStyles.Add(new RowStyle(SizeType.Absolute, 52F));
 
             txtMemberCode = CreateFieldControl("كود العضو", out var cCode);
             txtFullName = CreateFieldControl("الاسم الكامل", out var cName);
@@ -196,59 +197,73 @@ namespace GymManagementSystem.Forms
 
             txtNotes = CreateFieldControl("ملاحظات", out var cNotes);
 
-            // صف أزرار إدارة العضو
-            var actionsPanel = new TableLayoutPanel
+            // صف أزرار إدارة العضو تحت خانة ملاحظات مع تباعد بسيط بين الأزرار
+            var actionsPanel = new FlowLayoutPanel
             {
                 Dock = DockStyle.Fill,
-                ColumnCount = 4,
-                RowCount = 1,
-                Margin = new Padding(0, 20, 0, 0),
+                FlowDirection = FlowDirection.RightToLeft,
+                WrapContents = false,
+                Margin = new Padding(0, 10, 4, 0),
                 BackColor = Color.Transparent
             };
-            for (int i = 0; i < 4; i++)
-                actionsPanel.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 25F));
 
-            btnAddMember = new Button { Text = "إضافة", Dock = DockStyle.Fill, Margin = new Padding(2, 0, 2, 0) };
+            btnAddMember = new Button
+            {
+                Text = "إضافة",
+                Size = new Size(58, 34),
+                Margin = new Padding(6, 0, 0, 0)
+            };
             UiTheme.StylePrimaryButton(btnAddMember);
-            btnAddMember.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
+            btnAddMember.Font = new Font("Segoe UI", 8.5F, FontStyle.Bold);
             btnAddMember.Click += BtnAddMember_Click;
 
-            btnUpdateMember = new Button { Text = "تعديل", Dock = DockStyle.Fill, Margin = new Padding(2, 0, 2, 0), Enabled = false };
+            btnUpdateMember = new Button
+            {
+                Text = "تعديل",
+                Size = new Size(56, 34),
+                Margin = new Padding(6, 0, 0, 0),
+                Enabled = false
+            };
             UiTheme.StyleSecondaryButton(btnUpdateMember);
-            btnUpdateMember.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
+            btnUpdateMember.Font = new Font("Segoe UI", 8.5F, FontStyle.Bold);
             btnUpdateMember.Click += BtnUpdateMember_Click;
 
             btnDeactivateMember = new Button
             {
                 Text = "تعطيل",
-                Dock = DockStyle.Fill,
-                Margin = new Padding(2, 0, 2, 0),
+                Size = new Size(58, 34),
+                Margin = new Padding(6, 0, 0, 0),
                 Enabled = false,
                 BackColor = UiTheme.DangerColor,
                 ForeColor = Color.White,
                 FlatStyle = FlatStyle.Flat,
-                Font = new Font("Segoe UI", 9.5F, FontStyle.Bold),
+                Font = new Font("Segoe UI", 8.5F, FontStyle.Bold),
                 Cursor = Cursors.Hand
             };
             btnDeactivateMember.FlatAppearance.BorderSize = 0;
             btnDeactivateMember.Click += BtnDeactivateMember_Click;
 
-            btnClearMember = new Button { Text = "جديد", Dock = DockStyle.Fill, Margin = new Padding(2, 0, 2, 0) };
+            btnClearMember = new Button
+            {
+                Text = "جديد",
+                Size = new Size(56, 34),
+                Margin = new Padding(0, 0, 0, 0)
+            };
             UiTheme.StyleSecondaryButton(btnClearMember);
-            btnClearMember.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
+            btnClearMember.Font = new Font("Segoe UI", 8.5F, FontStyle.Bold);
             btnClearMember.Click += (_, _) => ClearMemberSelection();
 
-            actionsPanel.Controls.Add(btnAddMember, 0, 0);
-            actionsPanel.Controls.Add(btnUpdateMember, 1, 0);
-            actionsPanel.Controls.Add(btnDeactivateMember, 2, 0);
-            actionsPanel.Controls.Add(btnClearMember, 3, 0);
+            foreach (var b in new[] { btnAddMember, btnUpdateMember, btnDeactivateMember, btnClearMember })
+            {
+                actionsPanel.Controls.Add(b);
+            }
 
             grid.Controls.Add(cCode, 0, 0);
             grid.Controls.Add(cName, 1, 0);
             grid.Controls.Add(cPhone, 0, 1);
             grid.Controls.Add(cGender, 1, 1);
             grid.Controls.Add(cNotes, 0, 2);
-            grid.Controls.Add(actionsPanel, 1, 2);
+            grid.Controls.Add(actionsPanel, 1, 3);
 
             card.Controls.Add(grid);
             card.Controls.Add(lblTitle);
@@ -267,10 +282,10 @@ namespace GymManagementSystem.Forms
             lblSelectedMember = new Label
             {
                 Text = "اشتراك عضو: اختر عضواً من الجدول",
-                Font = UiTheme.LabelFont,
+                Font = new Font("Segoe UI", 10.5F, FontStyle.Bold),
                 ForeColor = UiTheme.PrimaryColor,
                 Dock = DockStyle.Top,
-                Height = 26,
+                Height = 28,
                 TextAlign = ContentAlignment.MiddleRight
             };
 
@@ -278,7 +293,7 @@ namespace GymManagementSystem.Forms
             {
                 Dock = DockStyle.Fill,
                 ColumnCount = 2,
-                RowCount = 3,
+                RowCount = 4,
                 BackColor = Color.Transparent,
                 Padding = new Padding(0, 4, 0, 0)
             };
@@ -287,6 +302,7 @@ namespace GymManagementSystem.Forms
             grid.RowStyles.Add(new RowStyle(SizeType.Absolute, 58F));
             grid.RowStyles.Add(new RowStyle(SizeType.Absolute, 58F));
             grid.RowStyles.Add(new RowStyle(SizeType.Absolute, 58F));
+            grid.RowStyles.Add(new RowStyle(SizeType.Absolute, 52F));
 
             cmbPlans = new ComboBox
             {
@@ -335,14 +351,17 @@ namespace GymManagementSystem.Forms
             cmbPaymentStatus.SelectedIndex = 0;
             var cStatus = WrapWithLabel("حالة الدفع", cmbPaymentStatus);
 
+            // زر تسجيل الاشتراك أسفل حالة الدفع مع مسافة فاصلة بسيطة من الأعلى
             btnSaveSubscription = new Button
             {
                 Text = "تسجيل الاشتراك",
-                Dock = DockStyle.Fill,
-                Margin = new Padding(0, 20, 8, 2),
+                Size = new Size(165, 36),
+                Anchor = AnchorStyles.Right | AnchorStyles.Top,
+                Margin = new Padding(0, 10, 4, 0),
                 Enabled = false
             };
             UiTheme.StylePrimaryButton(btnSaveSubscription);
+            btnSaveSubscription.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
             btnSaveSubscription.Click += BtnSaveSubscription_Click;
 
             grid.Controls.Add(cPlan, 0, 0);
@@ -350,7 +369,7 @@ namespace GymManagementSystem.Forms
             grid.Controls.Add(cEnd, 0, 1);
             grid.Controls.Add(cPaid, 1, 1);
             grid.Controls.Add(cStatus, 0, 2);
-            grid.Controls.Add(btnSaveSubscription, 1, 2);
+            grid.Controls.Add(btnSaveSubscription, 1, 3);
 
             card.Controls.Add(grid);
             card.Controls.Add(lblSelectedMember);
@@ -374,7 +393,7 @@ namespace GymManagementSystem.Forms
             var panel = new Panel
             {
                 Dock = DockStyle.Fill,
-                Margin = new Padding(4, 0, 4, 2),
+                Margin = new Padding(4, 0, 4, 3),
                 BackColor = Color.Transparent
             };
 

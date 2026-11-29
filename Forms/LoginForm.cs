@@ -26,7 +26,7 @@ namespace GymManagementSystem.Forms
             this.MinimizeBox = true;
             this.BackColor = UiTheme.BackgroundColor;
             this.RightToLeft = RightToLeft.Yes;
-            this.RightToLeftLayout = false; // نضبط المواقع صراحةً لتجنب انعكاس الإحداثيات غير المتوقع
+            this.RightToLeftLayout = false;
 
             // لوحة جانبية تعريفية على اليمين
             var pnlSide = new Panel
@@ -115,12 +115,16 @@ namespace GymManagementSystem.Forms
             btnLogin.Size = new Size(220, 42);
             btnLogin.Location = new Point(190, 255);
             UiTheme.StylePrimaryButton(btnLogin);
+            btnLogin.Click -= btnLogin_Click;
+            btnLogin.Click += btnLogin_Click;
 
             btnExit.Parent = pnlCard;
             btnExit.Text = "خروج";
             btnExit.Size = new Size(130, 42);
             btnExit.Location = new Point(40, 255);
             UiTheme.StyleSecondaryButton(btnExit);
+            btnExit.Click -= btnExit_Click;
+            btnExit.Click += btnExit_Click;
 
             this.AcceptButton = btnLogin;
 
@@ -129,7 +133,7 @@ namespace GymManagementSystem.Forms
             this.Controls.Add(pnlSide);
         }
 
-        private void btnLogin_Click(object sender, EventArgs e)
+        private void btnLogin_Click(object? sender, EventArgs e)
         {
             string username = txtUsername.Text.Trim();
             string password = txtPassword.Text;
@@ -178,7 +182,7 @@ namespace GymManagementSystem.Forms
             }
         }
 
-        private void btnExit_Click(object sender, EventArgs e)
+        private void btnExit_Click(object? sender, EventArgs e)
         {
             this.DialogResult = DialogResult.Cancel;
             this.Close();
